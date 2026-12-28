@@ -42,6 +42,25 @@ h1 em{display:block;font-style:italic;background:linear-gradient(100deg,#c99a4e,
 .count div{min-width:76px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;backdrop-filter:blur(8px)}
 .count b{display:block;font:400 30px/1.1 Fraunces,serif;font-variant-numeric:tabular-nums;color:var(--gold2)}
 .count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,4vw,64px);margin-block:auto;padding:24px 0 40px}
+.hero-grid .hero{text-align:left;margin:0;padding:0;width:auto}
+.hero-grid h1{font-size:clamp(46px,6.4vw,96px)}
+.hero-grid .hero p{margin:0}
+.hero-grid .cta,.hero-grid .count{justify-content:flex-start}
+.reel{position:relative;padding-bottom:8px}
+.reel::before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(closest-side,#8a153870,#e9c37b1f 55%,transparent);pointer-events:none}
+.laptop{position:relative;border:10px solid #221b30;border-bottom-width:14px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #ffffff2e,0 40px 90px -20px #000;transform:perspective(1600px) rotateY(-7deg) rotateX(2deg);transition:transform .6s;background:#221b30}
+.reel:hover .laptop{transform:none}
+.laptop video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.deck{position:relative;height:14px;margin:0 -4%;border-radius:0 0 24px 24px;background:linear-gradient(#544a6b,#191326)}
+.hand{position:absolute;right:-8px;bottom:34px;width:22%;aspect-ratio:390/844;border:6px solid #07050b;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px #ffffff40,0 26px 50px #000c;animation:float 6s ease-in-out infinite;background:#000}
+.hand img{width:100%;height:100%;object-fit:cover;object-position:top}
+@keyframes float{50%{translate:0 -10px}}
+.now{position:relative;display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px;color:var(--mute);max-width:74%}
+.now b{display:block;font:400 19px/1.2 Fraunces,serif;color:var(--text)}
+.now div{margin-right:auto}
+.now .btn{padding:8px 14px;font-size:13px}
+@media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .hero{text-align:center}.hero-grid .hero p{margin:0 auto}.hero-grid .cta,.hero-grid .count{justify-content:center}.reel{width:min(640px,100%);margin-inline:auto}.now{max-width:74%;flex-wrap:wrap}.now div{flex-basis:100%;margin:0}}
 .marquee{position:relative;overflow:hidden;padding-bottom:34px;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
 .marquee div{display:flex;width:max-content;animation:slide 70s linear infinite}
 .marquee img{width:230px;height:144px;object-fit:cover;object-position:top;border-radius:10px;margin-right:16px;border:1px solid var(--line)}
@@ -106,7 +125,8 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="brand"><img src="assets/logo-sky-light.png" alt="Skynet Solution Qatar" width="691" height="186"></div>
     <a class="btn" href="#collection">View designs</a>
   </nav>
-  <div class="hero wrap">
+  <div class="hero-grid wrap">
+  <div class="hero">
     <div class="kicker">The New Year 2027 Collection</div>
     <h1>New year.<em>New website.</em></h1>
     <p>22 designs across 11 industries. Pick the one that feels like your business and start 2027 online.</p>
@@ -115,6 +135,13 @@ dialog[open]{display:flex;flex-direction:column}
       <a class="btn" data-wa="Hello Skynet, I would like a new website for 2027." hidden>Chat on WhatsApp</a>
     </div>
     <div class="count" id="count" aria-label="Time left until 2027"></div>
+  </div>
+  <div class="reel">
+    <div class="laptop"><video id="reel" src="assets/showreel.mp4" poster="assets/showreel.jpg" muted loop playsinline preload="metadata" aria-label="Showreel of website designs"></video></div>
+    <div class="deck"></div>
+    <div class="hand"><img id="reelPhone" src="shots/sky-food-m.jpg" alt=""></div>
+    <div class="now"><div><b id="reelName"></b><span id="reelCat"></span></div><button class="btn" id="reelTry">Try it live</button><button class="btn" id="reelPlay">Pause</button></div>
+  </div>
   </div>
   <div class="marquee" aria-hidden="true"><div id="strip"></div></div>
 </header>
@@ -234,8 +261,31 @@ function fit(){
   Object.assign($("#device").style, {width:w+"px", height:h+"px", top:pad/2+"px", borderRadius:phone?0:"14px", transform:`translateX(-50%) scale(${scale})`});
   document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.w===width));
 }
+// hero showreel: one design every 3 seconds, in this order in assets/showreel.mp4
+const REEL = ["sky-food","interior3","sky-travels","real-estate-template","build-sky","luluwasalon"];
+const reel = $("#reel");
+let shown = -1;
+function sync(){
+  const i = Math.floor(reel.currentTime / 3) % REEL.length;
+  if (i !== shown) {
+    shown = i;
+    const s = SITES.find(x => x.id===REEL[i]);
+    $("#reelName").textContent = s.name;
+    $("#reelCat").textContent = CATS[s.cat][0];
+    $("#reelPhone").src = `shots/${s.id}-m.jpg`;
+    $("#reelTry").dataset.id = s.id;
+  }
+  requestAnimationFrame(sync);
+}
+sync();
+reel.onplay = () => $("#reelPlay").textContent = "Pause";
+reel.onpause = () => $("#reelPlay").textContent = "Play";
+$("#reelPlay").onclick = () => reel.paused ? reel.play() : reel.pause();
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("#reelPlay").textContent = "Play";
+else reel.play().catch(() => $("#reelPlay").textContent = "Play");
+
 document.addEventListener("click", e => {
-  const b = e.target.closest("#grid [data-id]"); if (!b) return;
+  const b = e.target.closest("#grid [data-id], #reelTry"); if (!b) return;
   const s = SITES.find(x => x.id===b.dataset.id);
   $("#pvName").textContent = s.name;
   $("#pvOpen").href = s.url;
