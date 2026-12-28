@@ -24,7 +24,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{position:relative;min-height:92svh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(90% 60% at 50% 0,#4a0f2c 0,transparent 70%),var(--ink)}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0c0912f0 0,#0c0912c7 42%,#0c091240 75%,#0c091266),linear-gradient(#0c091200 70%,#0c0912)}
-@media (max-width:980px){.shade{background:linear-gradient(#0c0912b3,#0c0912d9 55%,#0c091299 80%,#0c0912)}}
+@media (max-width:980px){.shade{background:linear-gradient(#0c0912cc,#0c0912b3 45%,#0c0912cc 75%,#0c0912)}}
+@media (orientation:portrait) and (max-width:980px){.bgv,.shade{bottom:auto;height:100svh}.shade{background:linear-gradient(#0c0912a6,#0c0912bf 50%,#0c0912 100%)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
 .brand{display:inline-block;line-height:0}
@@ -56,7 +57,8 @@ h1 em{display:block;font-style:italic;background:linear-gradient(100deg,#c99a4e,
 .reel:hover .laptop{transform:none}
 .laptop video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
 .deck{position:relative;height:14px;margin:0 -4%;border-radius:0 0 24px 24px;background:linear-gradient(#544a6b,#191326)}
-.hand{position:absolute;right:-8px;bottom:34px;width:22%;aspect-ratio:390/844;border:6px solid #07050b;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px #ffffff40,0 26px 50px #000c;animation:float 6s ease-in-out infinite;background:#000}
+.devices{position:relative}
+.hand{position:absolute;right:-8px;bottom:-22px;width:22%;aspect-ratio:390/844;border:6px solid #07050b;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px #ffffff40,0 26px 50px #000c;animation:float 6s ease-in-out infinite;background:#000}
 .hand img{width:100%;height:100%;object-fit:cover;object-position:top}
 @keyframes float{50%{translate:0 -10px}}
 .now{position:relative;display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px;color:var(--mute);max-width:74%}
@@ -65,6 +67,28 @@ h1 em{display:block;font-style:italic;background:linear-gradient(100deg,#c99a4e,
 .now .btn{padding:8px 14px;font-size:13px;background:#0c0912b3;border-color:#ffffff38}
 .hero-grid .hero p{color:#d6cde0}
 @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .hero{text-align:center}.hero-grid .hero p{margin:0 auto}.hero-grid .cta,.hero-grid .count{justify-content:center}.reel{width:min(640px,100%);margin-inline:auto}.now{max-width:74%;flex-wrap:wrap}.now div{flex-basis:100%;margin:0}}
+@media (max-width:700px){
+.wrap{width:min(1320px,100% - 32px)}
+nav{padding:16px 0}
+.brand img{height:40px}
+.hero-grid{gap:30px;padding:10px 0 36px}
+.kicker{font-size:11px;letter-spacing:.2em}
+.hero-grid h1{font-size:clamp(46px,14.5vw,76px);margin:12px 0 16px}
+.hero-grid .hero p{font-size:16px;max-width:34ch}
+.cta{margin-top:22px}
+.cta .btn{padding:14px 24px}
+.count{margin-top:24px;gap:8px}
+.count div{flex:1;min-width:0;max-width:84px}
+.count b{font-size:26px}
+.laptop{transform:none;border-width:6px;border-bottom-width:9px;border-radius:14px;margin:0 6px}
+.laptop video{border-radius:6px}
+.deck{height:9px;margin:0}
+.hand{right:0;width:23%;border-width:4px;border-radius:16px;animation:none}
+.now{max-width:none;flex-wrap:wrap;justify-content:center;text-align:center;margin-top:38px}
+.now div{flex-basis:100%;margin:0}
+.now .btn{padding:11px 20px}
+header .marquee{display:none}
+}
 .marquee{position:relative;overflow:hidden;padding-bottom:34px;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
 .marquee div{display:flex;width:max-content;animation:slide 70s linear infinite}
 .marquee img{width:230px;height:144px;object-fit:cover;object-position:top;border-radius:10px;margin-right:16px;border:1px solid var(--line)}
@@ -124,7 +148,7 @@ dialog[open]{display:flex;flex-direction:column}
 <body>
 
 <header>
-  <video class="bgv" id="bgv" src="assets/hero-bg.mp4" poster="assets/hero-bg.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <video class="bgv" id="bgv" muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="shade"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <nav class="wrap">
@@ -143,9 +167,11 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="count" id="count" aria-label="Time left until 2027"></div>
   </div>
   <div class="reel">
+    <div class="devices">
     <div class="laptop"><video id="reel" src="assets/showreel.mp4" poster="assets/showreel.jpg" muted loop playsinline preload="metadata" aria-label="Showreel of website designs"></video></div>
     <div class="deck"></div>
     <div class="hand"><img id="reelPhone" src="shots/sky-food-m.jpg" alt=""></div>
+    </div>
     <div class="now"><div><b id="reelName"></b><span id="reelCat"></span></div><button class="btn" id="reelTry">Try it live</button><button class="btn" id="reelPlay">Pause</button></div>
   </div>
   </div>
@@ -287,6 +313,13 @@ sync();
 reel.onplay = () => $("#reelPlay").textContent = "Pause";
 reel.onpause = () => $("#reelPlay").textContent = "Play";
 const bgv = $("#bgv");
+const tall = matchMedia("(orientation: portrait) and (max-width: 980px)");
+function pickBg(){
+  const f = "assets/hero-bg" + (tall.matches ? "-tall" : "");
+  bgv.poster = f + ".jpg"; bgv.src = f + ".mp4";
+}
+pickBg();
+tall.addEventListener("change", () => { pickBg(); if (!reel.paused) bgv.play().catch(() => {}); });
 $("#reelPlay").onclick = () => reel.paused ? (reel.play(), bgv.play()) : (reel.pause(), bgv.pause());
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("#reelPlay").textContent = "Play";
 else bgv.play().catch(() => {}), reel.play().catch(() => $("#reelPlay").textContent = "Play");
