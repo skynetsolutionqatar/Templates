@@ -23,9 +23,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 header{position:relative;min-height:92svh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(90% 60% at 50% 0,#4a0f2c 0,transparent 70%),var(--ink)}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0c0912f0 0,#0c0912c7 42%,#0c091240 75%,#0c091266),linear-gradient(#0c091200 70%,#0c0912)}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(#0c091200 72%,#0c0912),
+  radial-gradient(260px 100px at 11% 46px,#0c0912b3,transparent),
+  radial-gradient(38% 52% at 23% 50%,#0c0912d9 0,#0c0912a6 55%,transparent 100%),
+  linear-gradient(90deg,#0c09121f 0,#0c091259 38%,#0c0912b8 66%,#0c0912eb)}
 @media (max-width:980px){.shade{background:linear-gradient(#0c0912cc,#0c0912b3 45%,#0c0912cc 75%,#0c0912)}}
-@media (orientation:portrait) and (max-width:980px){.bgv,.shade{bottom:auto;height:100svh}.shade{background:linear-gradient(#0c0912a6,#0c0912bf 50%,#0c0912 100%)}}
+@media (orientation:portrait) and (max-width:980px){.bgv,.shade{bottom:auto;height:100svh}.shade{background:linear-gradient(#0c09123d 0,#0c091299 14%,#0c0912b8 52%,#0c0912 100%)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
 .brand{display:inline-block;line-height:0}
@@ -65,7 +69,8 @@ h1 em{display:block;font-style:italic;background:linear-gradient(100deg,#c99a4e,
 .now b{display:block;font:400 19px/1.2 Fraunces,serif;color:var(--text)}
 .now div{margin-right:auto}
 .now .btn{padding:8px 14px;font-size:13px;background:#0c0912b3;border-color:#ffffff38}
-.hero-grid .hero p{color:#d6cde0}
+.hero-grid .hero p{color:#e4dded}
+.hero-grid .hero,nav .brand{filter:drop-shadow(0 2px 12px #000a)}
 @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid .hero{text-align:center}.hero-grid .hero p{margin:0 auto}.hero-grid .cta,.hero-grid .count{justify-content:center}.reel{width:min(640px,100%);margin-inline:auto}.now{max-width:74%;flex-wrap:wrap}.now div{flex-basis:100%;margin:0}}
 @media (max-width:700px){
 .wrap{width:min(1320px,100% - 32px)}
