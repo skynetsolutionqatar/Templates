@@ -94,24 +94,81 @@ nav{padding:16px 0}
 .now .btn{padding:11px 20px}
 header .marquee{display:none}
 }
+html{scroll-padding-top:76px}
+html,body{overflow-x:clip}
+.topbar{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s,backdrop-filter .35s,box-shadow .35s}
+.topbar nav{padding:14px 0}
+.topbar.solid{background:#0c0912b8;backdrop-filter:blur(18px) saturate(170%);box-shadow:0 1px 0 #ffffff14}
+.topbar .btn{padding:9px 18px}
+.topbar #progress{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#c99a4e,var(--gold2))}
+.links{display:flex;gap:28px;font-size:14px;font-weight:700;color:#d6cde0}
+.links a:hover{color:var(--gold2)}
+.btn:active{scale:.97}
+header{min-height:100vh;min-height:100svh}
+.hero-grid{padding-top:96px;padding-bottom:72px;will-change:transform,opacity}
+.hero>*,.reel{animation:enter .9s cubic-bezier(.16,1,.3,1) both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}.reel{animation-delay:.2s}
+.hero h1 em{animation:shine 7s linear infinite}
+@keyframes enter{from{opacity:0;transform:translateY(34px);filter:blur(8px)}}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:2px solid #ffffff55;border-radius:20px}
+.cue i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--gold2);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{70%{transform:translateY(16px);opacity:0}}
+.rows{overflow:hidden;padding:40px 0;rotate:-2deg;scale:1.03}
+.row{display:flex;gap:18px;width:max-content;margin-bottom:18px;will-change:transform}
+.row img{width:clamp(220px,26vw,360px);aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line)}
+.story{height:420vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;background:radial-gradient(55% 60% at 68% 50%,#4a0f2c,transparent 70%)}
+.pin-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center;padding-top:60px}
+.copy h2{font-size:clamp(34px,4.6vw,68px);margin:14px 0}
+.copy p{color:#d6cde0;font-size:18px;max-width:38ch;min-height:3.2em}
+.copy h2,.copy p{transition:opacity .3s,translate .3s}
+.copy.swap h2,.copy.swap p{opacity:0;translate:0 14px}
+.dots{display:flex;gap:8px;margin:24px 0}
+.dots i{width:34px;height:4px;border-radius:4px;background:#ffffff24;overflow:hidden}
+.dots i b{display:block;height:100%;background:var(--gold2);transform-origin:left;transform:scaleX(0)}
+.stageset{position:relative}
+.stageset .laptop{transform:none;aspect-ratio:16/10.4}
+.stageset .hand{bottom:-22px;animation:none}
+.stageset .laptop img,.stageset .hand img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .5s;border-radius:6px;will-change:transform}
+.stageset img.on{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;padding:90px 0}
+.stats b{display:block;font:300 clamp(56px,9vw,128px)/1 Fraunces,serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-weight:700}
+.steps{padding:40px 0 110px;text-align:center}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:40px;text-align:left}
+.steps li{padding:30px;border-radius:24px;background:linear-gradient(#ffffff0d,#ffffff04);border:1px solid var(--line)}
+.steps em{font:italic 300 54px/1 Fraunces,serif;color:var(--gold)}
+footer{position:relative;overflow:hidden;min-height:80svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+footer>*{position:relative}
+footer .endv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;mask-image:linear-gradient(transparent,#000 30% 70%,transparent)}
+footer h2{font-size:clamp(40px,7vw,96px)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1),translate .35s,border-color .35s,box-shadow .35s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){.links{display:none}
+.pin-grid{grid-template-columns:minmax(0,1fr);gap:26px;text-align:center}
+.copy{order:2}.copy p{margin-inline:auto;font-size:16px}.dots{justify-content:center;margin:16px 0}
+.stageset{width:min(560px,94%);margin-inline:auto}}
+@media (max-width:700px){.topbar nav{padding:10px 0}div.bar{top:60px}.hero-grid{padding-top:80px}.cue{display:none}.stats{gap:8px;padding:60px 0}.stats span{font-size:12px}.story{height:360vh}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.rows{rotate:none}}
+@media (prefers-reduced-transparency:reduce){.topbar.solid{background:var(--ink);backdrop-filter:none}}
 .marquee{position:relative;overflow:hidden;padding-bottom:34px;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
 .marquee div{display:flex;width:max-content;animation:slide 70s linear infinite}
 .marquee img{width:230px;height:144px;object-fit:cover;object-position:top;border-radius:10px;margin-right:16px;border:1px solid var(--line)}
 @keyframes slide{to{translate:-50% 0}}
 
-.bar{position:sticky;top:0;z-index:5;background:#0c0912e6;backdrop-filter:blur(14px);border-block:1px solid var(--line)}
+.bar{position:sticky;top:76px;z-index:5;background:#0c0912e6;backdrop-filter:blur(14px);border-block:1px solid var(--line)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
 .chip{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mute);transition:.2s}
 .chip small{opacity:.6;margin-left:6px}
 .chip:hover{color:var(--text)}
 .chip[aria-pressed=true]{background:var(--text);color:var(--ink);border-color:var(--text)}
 
-main{padding:56px 0 90px;scroll-margin-top:70px}
+main{padding:56px 0 90px;scroll-margin-top:136px}
 .head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 h2{font:300 clamp(30px,4vw,48px)/1.1 Fraunces,serif;letter-spacing:-.02em}
 .head p{color:var(--mute);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:26px}
-.tile{--a:#e9c37b;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 18px;display:flex;flex-direction:column;transition:translate .35s,border-color .35s,box-shadow .35s;animation:rise .6s both}
+.tile{--a:#e9c37b;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 18px;display:flex;flex-direction:column;transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1),translate .35s,border-color .35s,box-shadow .35s}
 .tile:hover{translate:0 -6px;border-color:color-mix(in srgb,var(--a) 60%,transparent);box-shadow:0 24px 60px -24px color-mix(in srgb,var(--a) 55%,transparent)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 .shot{position:relative;display:block;width:100%;cursor:pointer;text-align:left}
@@ -152,14 +209,16 @@ dialog[open]{display:flex;flex-direction:column}
 </head>
 <body>
 
-<header>
+<div class="topbar" id="topbar"><nav class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo-sky-light.png" alt="Skynet Solution Qatar" width="691" height="186"></a>
+  <div class="links"><a href="#experience">Experience</a><a href="#collection">Designs</a><a href="#steps">How it works</a></div>
+  <a class="btn gold" href="#collection">View designs</a>
+</nav><i id="progress"></i></div>
+
+<header id="top">
   <video class="bgv" id="bgv" muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="shade"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <nav class="wrap">
-    <div class="brand"><img src="assets/logo-sky-light.png" alt="Skynet Solution Qatar" width="691" height="186"></div>
-    <a class="btn" href="#collection">View designs</a>
-  </nav>
   <div class="hero-grid wrap">
   <div class="hero">
     <div class="kicker">The New Year 2027 Collection</div>
@@ -180,8 +239,35 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="now"><div><b id="reelName"></b><span id="reelCat"></span></div><button class="btn" id="reelTry">Try it live</button><button class="btn" id="reelPlay">Pause</button></div>
   </div>
   </div>
-  <div class="marquee" aria-hidden="true"><div id="strip"></div></div>
+  <a class="cue" href="#experience" aria-label="Scroll down"><i></i></a>
 </header>
+
+<div class="rows" aria-hidden="true"><div class="row" id="rowA"></div><div class="row" id="rowB"></div></div>
+
+<section class="story" id="experience">
+  <div class="pin">
+    <div class="pin-grid wrap">
+      <div class="copy">
+        <div class="kicker">Built for every screen</div>
+        <h2 id="stTitle"></h2>
+        <p id="stText"></p>
+        <div class="dots" id="stDots"></div>
+        <button class="btn" id="stTry">Try it live</button>
+      </div>
+      <div class="stageset">
+        <div class="laptop" id="stScreen"></div>
+        <div class="deck"></div>
+        <div class="hand" id="stPhone"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats wrap">
+  <div class="reveal"><b data-to="22">22</b><span>Website designs</span></div>
+  <div class="reveal"><b data-to="11">11</b><span>Industries</span></div>
+  <div class="reveal"><b data-to="3">3</b><span>Screen sizes to preview</span></div>
+</section>
 
 <div class="bar"><div class="chips wrap" id="chips"></div></div>
 
@@ -190,7 +276,17 @@ dialog[open]{display:flex;flex-direction:column}
   <div class="grid" id="grid"></div>
 </main>
 
+<section class="steps wrap" id="steps">
+  <h2 class="reveal">Three steps to your new website</h2>
+  <ol>
+    <li class="reveal"><em>01</em><h3>Choose a design</h3><p>Browse the collection and try any design live on desktop, tablet or mobile.</p></li>
+    <li class="reveal"><em>02</em><h3>Tell us about you</h3><p>Share the design you like, along with your brand, colours and content.</p></li>
+    <li class="reveal"><em>03</em><h3>We make it yours</h3><p>We shape the design around your business, ready for 2027.</p></li>
+  </ol>
+</section>
+
 <footer>
+  <video class="endv" id="endv" src="assets/hero-bg.mp4" poster="assets/hero-bg.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="brand"><img src="assets/logo-sky-light.png" alt="Skynet Solution Qatar" width="691" height="186"></div>
   <h2>Found your design?</h2>
   <p>Tell us the one you like. We will shape it around your brand, your colours and your content.</p>
@@ -256,14 +352,24 @@ const want = s => wa(`Hello Skynet, I like the "${s.name}" design: ${s.url}`);
 if (WHATSAPP) document.querySelectorAll("[data-wa]").forEach(a => Object.assign(a, {href:wa(a.dataset.wa), target:"_blank", rel:"noopener", hidden:false}));
 $("#yr").textContent = new Date().getFullYear();
 
-const strip = SITES.filter((_,i)=>i%2==0).map(s=>`<img src="shots/${s.id}-m.jpg" data-src="${s.id}" alt="">`).join("").replace(/-m\.jpg/g,".jpg");
-$("#strip").innerHTML = strip + strip;
+const row = list => { const h = list.map(s=>`<img src="shots/${s.id}.jpg" alt="" loading="lazy">`).join(""); return h + h; };
+$("#rowA").innerHTML = row(SITES.filter((_,i)=>i%2==0));
+$("#rowB").innerHTML = row(SITES.filter((_,i)=>i%2==1));
+
+// reveal on scroll
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); seen.unobserve(e.target);
+  const n = e.target.querySelector("[data-to]");
+  if (n) { const t0 = performance.now(), to = +n.dataset.to;
+    (function count(t){ const k = Math.min(1,(t-t0)/1400); n.textContent = Math.round(to*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(count); })(t0); }
+}), {threshold:.15});
 
 function render(key){
   const list = SITES.filter(s => key==="all" || s.cat===key);
   $("#title").textContent = key==="all" ? "All designs" : CATS[key][0];
   $("#grid").innerHTML = list.map((s,i) => `
-    <article class="tile" style="--a:${CATS[s.cat][1]};animation-delay:${Math.min(i,8)*60}ms">
+    <article class="tile reveal" style="--a:${CATS[s.cat][1]};transition-delay:${(i%3)*90}ms">
       <button class="shot" data-id="${s.id}" aria-label="Preview ${s.name}">
         <div class="screen"><div class="chrome"><i></i><i></i><i></i></div>
           <div class="view"><img src="shots/${s.id}.jpg" alt="${s.name} desktop design" loading="lazy"></div></div>
@@ -277,6 +383,7 @@ function render(key){
       </div>
     </article>`).join("");
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k===key));
+  document.querySelectorAll("#grid .reveal").forEach(el => seen.observe(el));
 }
 $("#chips").innerHTML = [["all",["All designs"]], ...Object.entries(CATS)].map(([k,[label]]) =>
   `<button class="chip" data-k="${k}">${label}<small>${SITES.filter(s=>k==="all"||s.cat===k).length}</small></button>`).join("");
@@ -325,12 +432,13 @@ function pickBg(){
 }
 pickBg();
 tall.addEventListener("change", () => { pickBg(); if (!reel.paused) bgv.play().catch(() => {}); });
-$("#reelPlay").onclick = () => reel.paused ? (reel.play(), bgv.play()) : (reel.pause(), bgv.pause());
+let userPaused = false;
+$("#reelPlay").onclick = () => (userPaused = !reel.paused, reel.paused) ? (reel.play(), bgv.play()) : (reel.pause(), bgv.pause());
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("#reelPlay").textContent = "Play";
 else bgv.play().catch(() => {}), reel.play().catch(() => $("#reelPlay").textContent = "Play");
 
 document.addEventListener("click", e => {
-  const b = e.target.closest("#grid [data-id], #reelTry"); if (!b) return;
+  const b = e.target.closest("#grid [data-id], #reelTry, #stTry"); if (!b) return;
   const s = SITES.find(x => x.id===b.dataset.id);
   $("#pvName").textContent = s.name;
   $("#pvOpen").href = s.url;
@@ -342,6 +450,68 @@ $("#seg").onclick = e => { if (e.target.dataset.w) { width = +e.target.dataset.w
 $("#pvClose").onclick = () => pv.close();
 pv.onclose = () => { $("#frame").src = "about:blank"; document.body.classList.remove("locked"); };
 addEventListener("resize", () => pv.open && fit());
+
+document.querySelectorAll(".stats .reveal, .steps .reveal").forEach(el => seen.observe(el));
+
+// scroll story: each design gets an equal share of the pinned section
+const STORY = [
+  ["sky-food","Restaurants that fill tables","Menus, mood and reservations, designed to make guests hungry."],
+  ["real-estate-template","Homes worth a second look","Property search with large architectural imagery."],
+  ["sky-travels","Journeys that start online","Destinations, packages and a booking search up front."],
+  ["luluwasalon","Salons with a calm presence","An elegant space for services, team and bookings."]
+];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#stScreen").innerHTML = STORY.map(([id]) => `<img src="shots/${id}.jpg" alt="" loading="lazy">`).join("");
+$("#stPhone").innerHTML = STORY.map(([id]) => `<img src="shots/${id}-m.jpg" alt="" loading="lazy">`).join("");
+$("#stDots").innerHTML = STORY.map(() => "<i><b></b></i>").join("");
+const clamp = v => Math.max(0, Math.min(1, v));
+let act = -1, queued = false, swapT;
+function write(i){
+  $("#stTitle").textContent = STORY[i][1]; $("#stText").textContent = STORY[i][2]; $("#stTry").dataset.id = STORY[i][0];
+  $(".copy").classList.remove("swap");
+}
+function onScroll(){
+  queued = false;
+  const y = scrollY, vh = innerHeight;
+  $("#topbar").classList.toggle("solid", y > 30);
+  $("#progress").style.transform = `scaleX(${clamp(y / (document.body.scrollHeight - vh))})`;
+  const hg = $(".hero-grid"), fits = hg.offsetHeight <= vh + 40 && !calm;
+  hg.style.transform = fits ? `translateY(${Math.min(y,vh)*.22}px)` : "";
+  hg.style.opacity = fits ? 1 - clamp((y - vh*.25) / (vh*.6)) : "";
+  if (!calm) {
+    const r = $(".rows").getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) {
+      const d = (vh - r.top) * .45;
+      $("#rowA").style.transform = `translateX(${-d}px)`;
+      $("#rowB").style.transform = `translateX(${d - $("#rowB").scrollWidth/2}px)`;
+    }
+  }
+  const st = $(".story").getBoundingClientRect();
+  const p = clamp(-st.top / (st.height - vh)) * STORY.length;
+  const i = Math.min(STORY.length-1, Math.floor(p)), local = clamp(p - i);
+  if (i !== act) {
+    clearTimeout(swapT);
+    if (act < 0) write(i); else { $(".copy").classList.add("swap"); swapT = setTimeout(write, 220, i); }
+    act = i;
+    ["#stScreen","#stPhone"].forEach(q => [...$(q).children].forEach((m,n) => m.classList.toggle("on", n===i)));
+  }
+  [["#stScreen",1],["#stPhone",.6]].forEach(([q,k]) => {
+    const m = $(q).children[i], room = Math.max(0, m.offsetHeight - $(q).clientHeight);
+    m.style.transform = `translateY(${calm ? 0 : -room*local*k}px)`;
+  });
+  [...$("#stDots").children].forEach((d,n) => d.firstChild.style.transform = `scaleX(${n<i ? 1 : n===i ? local : 0})`);
+}
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
+addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask); addEventListener("load", ask);
+onScroll();
+
+// videos only play while on screen
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (!e.isIntersecting) return v.pause();
+  if (!calm && !userPaused) v.play().catch(() => {});
+}));
+[reel, bgv, $("#endv")].forEach(v => vio.observe(v));
 
 // countdown
 const NY = new Date("2027-01-01T00:00:00+03:00"); // Doha time
