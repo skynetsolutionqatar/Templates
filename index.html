@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year 2027 Website Collection · Skynet Solution Qatar</title>
+<meta name="description" content="22 website designs across 11 industries. Start 2027 with a new website from Skynet Solution Qatar.">
+<meta property="og:title" content="New Year, new website · Skynet Solution Qatar">
+<meta property="og:description" content="22 website designs across 11 industries. Preview them live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0912;--card:#17121f;--line:#ffffff17;--text:#f6f1e9;--mute:#aea4b8;--gold:#e9c37b;--gold2:#fbe4b0;--maroon:#8a1538}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:500 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+
+header{position:relative;min-height:92svh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(90% 60% at 50% 0,#4a0f2c 0,transparent 70%),var(--ink)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.brand{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;rotate:45deg;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 18px var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:14px;transition:translate .2s,background .2s}
+.btn:hover{translate:0 -2px;background:#ffffff10}
+.btn.gold{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2a1a05;border-color:transparent}
+.hero{position:relative;text-align:center;margin:auto;padding:30px 0}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{font:300 clamp(46px,9vw,124px)/.98 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:18px 0 22px}
+h1 em{display:block;font-style:italic;background:linear-gradient(100deg,#c99a4e,var(--gold2) 40%,#c99a4e 60%,var(--gold2));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .08em;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.hero p{max-width:560px;margin:0 auto;color:var(--mute);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.count{display:flex;justify-content:center;gap:10px;margin-top:38px}
+.count div{min-width:76px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;backdrop-filter:blur(8px)}
+.count b{display:block;font:400 30px/1.1 Fraunces,serif;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.marquee{position:relative;overflow:hidden;padding-bottom:34px;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.marquee div{display:flex;width:max-content;animation:slide 70s linear infinite}
+.marquee img{width:230px;height:144px;object-fit:cover;object-position:top;border-radius:10px;margin-right:16px;border:1px solid var(--line)}
+@keyframes slide{to{translate:-50% 0}}
+
+.bar{position:sticky;top:0;z-index:5;background:#0c0912e6;backdrop-filter:blur(14px);border-block:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.chip{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mute);transition:.2s}
+.chip small{opacity:.6;margin-left:6px}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed=true]{background:var(--text);color:var(--ink);border-color:var(--text)}
+
+main{padding:56px 0 90px;scroll-margin-top:70px}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+h2{font:300 clamp(30px,4vw,48px)/1.1 Fraunces,serif;letter-spacing:-.02em}
+.head p{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:26px}
+.tile{--a:#e9c37b;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 18px;display:flex;flex-direction:column;transition:translate .35s,border-color .35s,box-shadow .35s;animation:rise .6s both}
+.tile:hover{translate:0 -6px;border-color:color-mix(in srgb,var(--a) 60%,transparent);box-shadow:0 24px 60px -24px color-mix(in srgb,var(--a) 55%,transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.shot{position:relative;display:block;width:100%;cursor:pointer;text-align:left}
+.screen{border-radius:13px;overflow:hidden;background:#fff}
+.chrome{height:26px;background:#251e30;display:flex;align-items:center;gap:5px;padding:0 11px}
+.chrome i{width:7px;height:7px;border-radius:50%;background:#ffffff30}
+.view{aspect-ratio:16/11;overflow:hidden}
+.view img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:object-position 1.2s ease}
+.shot:hover .view img,.shot:focus-visible .view img{object-position:50% 100%;transition:object-position 7s linear .2s}
+.phone{position:absolute;right:10px;bottom:-10px;width:21%;aspect-ratio:390/844;border:4px solid #0a0810;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 16px 30px #000a;transition:translate .35s,opacity .35s}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.shot:hover .phone{translate:0 14px;opacity:0}
+.meta{padding:22px 8px 0;flex:1}
+.cat{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--a)}
+h3{font:400 23px/1.25 Fraunces,serif;margin-top:4px}
+.meta p{font-size:14px;color:var(--mute);margin-top:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:16px 8px 0}
+.acts .btn{padding:9px 15px;font-size:13px}
+
+footer{border-top:1px solid var(--line);text-align:center;padding:80px 20px 50px;background:radial-gradient(70% 100% at 50% 100%,#4a0f2c,transparent 70%)}
+footer p{color:var(--mute);margin:12px auto 0;max-width:460px}
+footer .copy{font-size:12px;margin-top:50px}
+
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--ink);color:var(--text)}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.top strong{font:400 19px Fraunces,serif;margin-right:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{padding:5px 13px;border-radius:99px;font-size:13px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.stage{flex:1;position:relative;overflow:hidden}
+.device{position:absolute;top:14px;left:50%;transform-origin:top center;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000c}
+.device iframe{width:100%;height:100%;border:0}
+
+@media (max-width:700px){.seg{display:none}nav .btn{padding:9px 14px}.count div{min-width:68px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <nav class="wrap">
+    <div class="brand"><i></i>Skynet Solution Qatar</div>
+    <a class="btn" href="#collection">View designs</a>
+  </nav>
+  <div class="hero wrap">
+    <div class="kicker">The New Year 2027 Collection</div>
+    <h1>New year.<em>New website.</em></h1>
+    <p>22 designs across 11 industries. Pick the one that feels like your business and start 2027 online.</p>
+    <div class="cta">
+      <a class="btn gold" href="#collection">Explore the collection →</a>
+      <a class="btn" data-wa="Hello Skynet, I would like a new website for 2027." hidden>Chat on WhatsApp</a>
+    </div>
+    <div class="count" id="count" aria-label="Time left until 2027"></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div id="strip"></div></div>
+</header>
+
+<div class="bar"><div class="chips wrap" id="chips"></div></div>
+
+<main class="wrap" id="collection">
+  <div class="head"><h2 id="title">All designs</h2><p>Hover a design to scroll through it. Click to try it live.</p></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <h2>Found your design?</h2>
+  <p>Tell us the one you like. We will shape it around your brand, your colours and your content.</p>
+  <div class="cta"><a class="btn gold" data-wa="Hello Skynet, I would like a website from your 2027 collection." hidden>Enquire on WhatsApp</a></div>
+  <p class="copy">© <span id="yr"></span> Skynet Solution Qatar · Happy New Year</p>
+</footer>
+
+<dialog id="pv" aria-labelledby="pvName">
+  <div class="top">
+    <strong id="pvName"></strong>
+    <div class="seg" id="seg">
+      <button data-w="1440">Desktop</button><button data-w="820">Tablet</button><button data-w="390">Mobile</button>
+    </div>
+    <a class="btn" id="pvOpen" target="_blank" rel="noopener">Open full site ↗</a>
+    <a class="btn gold" id="pvWa" target="_blank" rel="noopener" hidden>I want this</a>
+    <button class="btn" id="pvClose">Close ✕</button>
+  </div>
+  <div class="stage" id="stage"><div class="device" id="device"><iframe id="frame" title="Live preview"></iframe></div></div>
+</dialog>
+
+<script>
+// Put your WhatsApp number here (country code, digits only, e.g. 9745XXXXXXX).
+// The WhatsApp / "I want this" buttons appear once it is filled in.
+const WHATSAPP = "";
+
+const G = "https://skynetsolutionqatar.github.io/";
+const CATS = {
+  interior:["Interior Design","#d9b48a"], build:["Building Materials","#ff8a3d"], travel:["Travel & Tourism","#5fc6e8"],
+  gym:["Gym & Fitness","#ff5a36"], food:["Restaurant & Café","#f2698f"], life:["Lifestyle","#6f9bff"],
+  shop:["E-commerce","#4cc98a"], pro:["Professional Services","#7fb2ff"], estate:["Real Estate","#9fd0d8"],
+  salon:["Salon & Beauty","#e3a5a0"], factory:["Food & Manufacturing","#f5c23b"]
+};
+// [screenshot id, category, name, description, url if not on GitHub Pages]
+const SITES = [
+  ["interior2","interior","SkyInterior Studio","Warm neutrals and olive, with a project-led layout."],
+  ["interior3","interior","SkyInterior Signature","Full-screen room photography with a soft, rounded interface."],
+  ["interior1","interior","Skyint Luxury","Architectural scale for premium design and build firms."],
+  ["asian-building-materials","build","SkyBuild Trading","Dark, confident look for a trading house."],
+  ["asianbuilding-material-design-2","build","SkyBuild Catalogue","Clean, light layout built around product categories."],
+  ["asianbuilding-material-design-3","build","SkyBuild Wholesale","Trade list and bold orange accents for bulk buyers."],
+  ["build-sky","build","Build Sky W.L.L.","Corporate navy and gold for established suppliers."],
+  ["sky-travels","travel","Skytravel Explorer","Destinations, packages and a booking search up front."],
+  ["skytravels","travel","SkyTravel Visa & Holidays","Flights, visas and holidays from Doha."],
+  ["sky-fit","gym","SkyFit","High-energy type and programmes that sell memberships."],
+  ["gym","gym","GYM Club","Dark, modular cards with membership plans.","https://gym-rho-two-96.vercel.app/"],
+  ["skyres","food","SkyRes Kitchens","Playful multi-kitchen ordering and delivery."],
+  ["sky-food","food","Skyfood Fine Dining","Candle-lit mood for reservations-first restaurants."],
+  ["lifeystyle-website","life","Onetone","Colour-blocked fashion store: pick a shade, shop the look."],
+  ["sky-life","life","SkyFab","Modern Gulf wardrobe, abayas to kanduras."],
+  ["E-shop","shop","Skynet Shop","Grocery store with categories, offers and cart."],
+  ["athar","shop","Athar Perfume","An editorial storytelling shop for a fragrance brand."],
+  ["sky-consultancy","pro","Skyfly Consult","Study-abroad consultancy that guides students step by step."],
+  ["sky-recruit","pro","Sky Recruit","Recruitment, manpower and executive search.","https://sky-recruit.vercel.app/"],
+  ["real-estate-template","estate","Maqam Homes","Property search with large architectural imagery."],
+  ["luluwasalon","salon","Salon Qatar","A calm, elegant site for a women-only salon.","https://luluwasalon.vercel.app/en"],
+  ["food-factory-website-template","factory","Purefield Food Factory","Bold bilingual brand story for a snack maker."]
+].map(([id,cat,name,text,url]) => ({id,cat,name,text,url:url || G+id+"/"}));
+
+const $ = s => document.querySelector(s);
+const wa = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const want = s => wa(`Hello Skynet, I like the "${s.name}" design: ${s.url}`);
+
+if (WHATSAPP) document.querySelectorAll("[data-wa]").forEach(a => Object.assign(a, {href:wa(a.dataset.wa), target:"_blank", rel:"noopener", hidden:false}));
+$("#yr").textContent = new Date().getFullYear();
+
+const strip = SITES.filter((_,i)=>i%2==0).map(s=>`<img src="shots/${s.id}-m.jpg" data-src="${s.id}" alt="">`).join("").replace(/-m\.jpg/g,".jpg");
+$("#strip").innerHTML = strip + strip;
+
+function render(key){
+  const list = SITES.filter(s => key==="all" || s.cat===key);
+  $("#title").textContent = key==="all" ? "All designs" : CATS[key][0];
+  $("#grid").innerHTML = list.map((s,i) => `
+    <article class="tile" style="--a:${CATS[s.cat][1]};animation-delay:${Math.min(i,8)*60}ms">
+      <button class="shot" data-id="${s.id}" aria-label="Preview ${s.name}">
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i></div>
+          <div class="view"><img src="shots/${s.id}.jpg" alt="${s.name} desktop design" loading="lazy"></div></div>
+        <div class="phone"><img src="shots/${s.id}-m.jpg" alt="" loading="lazy"></div>
+      </button>
+      <div class="meta"><div class="cat">${CATS[s.cat][0]}</div><h3>${s.name}</h3><p>${s.text}</p></div>
+      <div class="acts">
+        <button class="btn" data-id="${s.id}">Live preview</button>
+        <a class="btn" href="${s.url}" target="_blank" rel="noopener">Visit ↗</a>
+        ${WHATSAPP ? `<a class="btn gold" href="${want(s)}" target="_blank" rel="noopener">I want this</a>` : ""}
+      </div>
+    </article>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k===key));
+}
+$("#chips").innerHTML = [["all",["All designs"]], ...Object.entries(CATS)].map(([k,[label]]) =>
+  `<button class="chip" data-k="${k}">${label}<small>${SITES.filter(s=>k==="all"||s.cat===k).length}</small></button>`).join("");
+$("#chips").onclick = e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  render(c.dataset.k);
+  if ($("#collection").getBoundingClientRect().top < 0) $("#collection").scrollIntoView();
+};
+render("all");
+
+// live preview
+const pv = $("#pv");
+let width = 1440;
+function fit(){
+  const st = $("#stage"), phone = innerWidth <= 700;
+  const w = phone ? st.clientWidth : width, pad = phone ? 0 : 28;
+  const scale = Math.min(1, (st.clientWidth - pad) / w);
+  const h = w === 390 && !phone ? Math.min(844, (st.clientHeight - pad)/scale) : (st.clientHeight - pad)/scale;
+  Object.assign($("#device").style, {width:w+"px", height:h+"px", top:pad/2+"px", borderRadius:phone?0:"14px", transform:`translateX(-50%) scale(${scale})`});
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.w===width));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("#grid [data-id]"); if (!b) return;
+  const s = SITES.find(x => x.id===b.dataset.id);
+  $("#pvName").textContent = s.name;
+  $("#pvOpen").href = s.url;
+  if (WHATSAPP) Object.assign($("#pvWa"), {href:want(s), hidden:false});
+  $("#frame").src = s.url;
+  pv.showModal(); document.body.classList.add("locked"); width = 1440; fit();
+});
+$("#seg").onclick = e => { if (e.target.dataset.w) { width = +e.target.dataset.w; fit(); } };
+$("#pvClose").onclick = () => pv.close();
+pv.onclose = () => { $("#frame").src = "about:blank"; document.body.classList.remove("locked"); };
+addEventListener("resize", () => pv.open && fit());
+
+// countdown
+const NY = new Date("2027-01-01T00:00:00+03:00"); // Doha time
+function tick(){
+  let t = Math.floor((NY - Date.now())/1000);
+  if (t <= 0) { $("#count").innerHTML = "<div style='padding:12px 24px'><b>Happy New Year 2027</b></div>"; return; }
+  $("#count").innerHTML = [["Days",t/86400],["Hours",t/3600%24],["Mins",t/60%60],["Secs",t%60]]
+    .map(([l,v]) => `<div><b>${String(Math.floor(v)).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+
+// fireworks
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("#fx"), x = c.getContext("2d"), P = [];
+  let w, h, seen = true, last = 0;
+  const size = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; };
+  size(); addEventListener("resize", size);
+  new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(c);
+  (function frame(now = 0){
+    requestAnimationFrame(frame);
+    if (!seen) return;
+    if (now - last > 900) {
+      last = now;
+      const cx = w * (Math.random() < .5 ? .05+Math.random()*.27 : .68+Math.random()*.27), cy = h*(.1+Math.random()*.4);
+      const col = ["#fbe4b0","#e9c37b","#ff6f91","#ffffff"][Math.random()*4|0];
+      for (let i=0;i<54;i++){ const a = i/54*6.283, v = 1+Math.random()*2.4; P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col}); }
+    }
+    x.clearRect(0,0,w,h);
+    for (let i=P.length-1;i>=0;i--){
+      const p = P[i]; p.x+=p.vx; p.y+=p.vy; p.vx*=.975; p.vy=p.vy*.975+.025; p.l-=.012;
+      if (p.l<=0) { P.splice(i,1); continue; }
+      x.globalAlpha = p.l*.8; x.strokeStyle = p.col; x.lineWidth = 1.6;
+      x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(p.x-p.vx*4,p.y-p.vy*4); x.stroke();
+    }
+    x.globalAlpha = 1;
+  })();
+})();
+</script>
+</body>
+</html>
